@@ -130,6 +130,27 @@ def main():
     site = settings['site']
     base = calculated_url(site.get('url', ''))
     notes = load_notes()
+    skills = load_yaml(CONTENT / 'skills.yml') or []
+    required = ('id', 'slug', 'name', 'slogan', 'category', 'description', 'result', 'materials', 'platform', 'art', 'method', 'limit', 'keywords', 'prompt')
+    seen_ids, seen_slugs = set(), set()
+    for skill in skills:
+        if any(not isinstance(skill.get(k), str) or not skill[k].strip() for k in required):
+            raise ValueError('技能缺少必要字段或字段为空')
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', skill['slug']) or not re.fullmatch(r'[0-9]{3,}', skill['id']):
+            raise ValueError('技能 ID 或 slug 格式错误')
+        if skill['id'] in seen_ids or skill['slug'] in seen_slugs:
+            raise ValueError('技能 ID 或 slug 重复')
+        seen_ids.add(skill['id']); seen_slugs.add(skill['slug'])
+        skill.setdefault('status', '待实测')
+        skill.setdefault('version', '0.1.0')
+        skill.setdefault('mode', 'prompt')
+        if skill['status'] not in ('待实测', '已实测') or (skill['status'] == '已实测' and not skill.get('evidence')):
+            raise ValueError('已实测技能必须填写 evidence')
+        if skill['mode'] not in ('prompt', 'remote') or (skill['mode'] == 'remote' and not str(skill.get('source', '')).startswith('https://')):
+            raise ValueError('远程技能必须提供 HTTPS source')
+        if skill.get('source') and not str(skill['source']).startswith('https://'):
+            raise ValueError('技能源码必须使用 HTTPS 链接')
+    categories_skills = list(dict.fromkeys(s['category'] for s in skills))
     projects = load_yaml(CONTENT / 'projects.yml') or []
     if not isinstance(projects, list):
         raise ValueError('projects.yml 格式应为 YAML 数组')
@@ -163,7 +184,16 @@ def main():
         file.write_text(env.get_template(template).render(**data), encoding='utf-8')
         print(f'  ✓ {relative}')
 
-    render('index.html', 'index.html', f'{site["name"]} {site["brand"]} | {site["subtitle"]}', site['description'], './', notes=notes, projects=projects, project=projects[0] if projects else None, body_class='homepage')
+    render('index.html', 'index.html', f'{site["name"]} {site["brand"]} | {site["subtitle"]}', site['description'], './', notes=notes, projects=projects, project=projects[0] if projects else None, body_class='homepage', skills=skills, skill_categories=categories_skills, active='home')
+    render('skills.html', 'skills/index.html', f'AI生活发明库 | {site["name"]}', '找到生活问题，复制指令，交给自己的 AI 助手。', '../', skills=skills, skill_categories=categories_skills, body_class='skills-page', active='skills')
+    for skill in skills:
+        slug = skill['slug']
+        render('skill.html', f'skills/{slug}/index.html', f'{skill["name"]} | AI生活发明库', skill['description'], '../../', skill=skill, body_class='skill-page', active='skills')
+        folder = DIST / 'skills' / slug
+        (folder / 'prompt.txt').write_text(skill['prompt'] + '\n', encoding='utf-8')
+    index = [{**s, 'url': f'{base}skills/{s["slug"]}/' if base else f'skills/{s["slug"]}/', 'prompt_url': f'{base}skills/{s["slug"]}/prompt.txt' if base else f'skills/{s["slug"]}/prompt.txt'} for s in skills]
+    (DIST / 'skills.json').write_text(json.dumps({'schema_version': 1, 'skills': index}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (DIST / 'llms.txt').write_text('# JIKANG · Life1000\n\n> 生活问题的 AI 指令目录；待实测条目不代表已经验证的自动化服务。\n\n## Skills\n' + '\n'.join(f'- [{s["name"]}]({s["prompt_url"]}): {s["description"]}' for s in index) + '\n', encoding='utf-8')
     counts = {}
     for n in notes:
         counts[n['category']] = counts.get(n['category'], 0) + 1
@@ -176,7 +206,7 @@ def main():
         render('project.html', f'projects/{p["slug"]}/index.html', f'{p["title"]} {p["subtitle"]} | {site["name"]}', p['description'], '../../', project=p, body_class='project-page')
     render('404.html', '404.html', f'找不到这一页 | {site["name"]}', '这一页尚未被写下。', './', body_class='error-page')
 
-    urls = [''] + ['notes/'] + [f'notes/{n["slug"]}/' for n in notes if not n['sample']] + [f'projects/{p["slug"]}/' for p in projects]
+    urls = ['', 'skills/'] + [f'skills/{s["slug"]}/' for s in skills] + ['notes/'] + [f'notes/{n["slug"]}/' for n in notes if not n['sample']] + [f'projects/{p["slug"]}/' for p in projects]
     if base:
         sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         for path in urls:

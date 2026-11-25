@@ -1,0 +1,19 @@
+<svg viewBox="0 0 300 126" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  {% if skill.art == 'sofa' %}
+  <path opacity=".36" d="M30 105V20h240v85M30 105h240M30 20l20 15h200l20-15M50 35v70m200-70v70M176 35v43m0-43h56v43h-56m28-43v43m-28-21h56"/>
+  <path fill="currentColor" fill-opacity=".10" d="M81 81V64q0-9 9-9h119q9 0 9 9v17M75 76q-7 0-7 8v13q0 5 6 5h152q6 0 6-5V84q0-8-7-8t-7 8v4H82v-4q0-8-7-8ZM85 102v8m130-8v8M150 55v33"/><path stroke-dasharray="3 4" d="M68 115h164m-164-3v6m164-6v6"/>
+  {% elif skill.art == 'route' %}
+  <path opacity=".24" d="M34 29l232 75M40 100l215-79M70 16v94m59-94v94m59-94v94m59-94v94M30 44h240M30 80h240"/>
+  <path stroke-width="2.5" stroke-dasharray="5 6" d="M58 91C87 91 89 37 120 37s30 45 60 45 35-42 65-42"/><circle cx="58" cy="91" r="7" fill="currentColor"/><circle cx="120" cy="37" r="7"/><circle cx="180" cy="82" r="7"/><path fill="currentColor" fill-opacity=".15" d="M245 49s-13-15-13-23a13 13 0 0 1 26 0c0 8-13 23-13 23Z"/><circle cx="245" cy="26" r="4"/>
+  {% elif skill.art == 'checklist' %}
+  <rect x="90" y="14" width="105" height="100" rx="4" fill="currentColor" fill-opacity=".06"/><path d="M110 36h55m-55 18h55m-55 18h55m-55 18h40" opacity=".5"/><circle cx="198" cy="76" r="25" fill="currentColor" fill-opacity=".12"/><path stroke-width="3" d="m216 95 20 20m-50-38 9 8 15-17"/>
+  {% elif skill.art == 'photo' %}
+  <rect x="59" y="23" width="100" height="82" transform="rotate(-7 109 64)"/><rect x="143" y="18" width="100" height="88" fill="currentColor" fill-opacity=".08"/><path d="m151 88 27-28 16 15 17-21 24 34Z"/><circle cx="173" cy="40" r="8"/><path stroke-dasharray="4 4" d="m68 33 67 61m-53-1 47-54"/><path d="M124 64h24m-8-7 8 7-8 7" stroke-width="2"/>
+  {% elif skill.art == 'folder' %}
+  <path opacity=".35" d="M54 23h45v47H54zM66 34h21m-21 9h21m-21 9h16M201 22h45v47h-45zm12 12h21m-21 9h21m-21 9h16"/><path d="M94 69v-14h42l10 10h62v44H94z" fill="currentColor" fill-opacity=".1"/><path d="M94 78h114M78 76l11 12m133-12-11 12M142 91h19"/>
+  {% else %}
+  <path opacity=".4" d="M88 23h101v89H88zM104 37h67m-67 12h67m-67 12h67m-67 12h67m-67 12h67"/><rect x="110" y="14" width="105" height="86" fill="currentColor" fill-opacity=".08"/><path d="M124 30h76m-76 13h76m-76 13h76m-76 13h45m-45 13h65"/><path stroke-width="4" d="M124 56h43m-43 26h27"/>
+  {% endif %}
+  </g>
+</svg>

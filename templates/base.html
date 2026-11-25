@@ -28,10 +28,11 @@
   <header class="site-header" id="site-header">
     <a class="brand" href="{{ root }}" aria-label="JIKANG 回到首页">
       <span class="brand-mark">J<span class="brand-dot">.</span></span>
-      <span class="brand-info"><strong>JIKANG</strong><small>PERSONAL ARCHIVE</small></span>
+      <span class="brand-info"><strong>JIKANG</strong><small>PERSONAL STUDIO</small></span>
     </a>
     <nav class="desktop-nav" aria-label="主导航">
-      <a href="{{ root }}#home" class="nav-link">序章</a>
+      <a href="{{ root }}" class="nav-link"{% if active == "home" %} aria-current="page"{% endif %}>首页</a>
+      <a href="{{ root }}skills/" class="nav-link life-nav"{% if active == "skills" %} aria-current="page"{% endif %}>AI生活发明库</a>
       <a href="{{ root }}#works" class="nav-link">作品集</a>
       <a href="{{ root }}notes/" class="nav-link">文字</a>
       <a href="{{ root }}#about" class="nav-link">关于</a>
@@ -41,11 +42,12 @@
       <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" inert>
-      <a href="{{ root }}#home"><span>01</span> 序章</a>
-      <a href="{{ root }}#works"><span>02</span> 作品集</a>
-      <a href="{{ root }}notes/"><span>03</span> 文字</a>
-      <a href="{{ root }}#about"><span>04</span> 关于</a>
-      <a href="{{ root }}#contact"><span>05</span> 联系</a>
+      <a href="{{ root }}"><span>01</span> 首页</a>
+      <a href="{{ root }}skills/"><span>02</span> AI生活发明库</a>
+      <a href="{{ root }}#works"><span>03</span> 作品集</a>
+      <a href="{{ root }}notes/"><span>04</span> 文字</a>
+      <a href="{{ root }}#about"><span>05</span> 关于</a>
+      <a href="{{ root }}#contact"><span>06</span> 联系</a>
       <small>THE ARCHIVE IS ALWAYS IN PROGRESS.</small>
     </nav>
   </header>
@@ -65,6 +67,7 @@
     </div>
   </footer>
   <div class="toast" role="status" aria-live="polite"></div>
+  <dialog class="copy-dialog" id="copy-dialog"><h2>手动复制指令</h2><p>浏览器未允许自动复制，请选中下方内容复制。</p><textarea aria-label="待复制内容" readonly rows="7"></textarea><form method="dialog"><button class="life-copy">关闭</button></form></dialog>
   <script defer src="{{ root }}js/main.js"></script>
 </body>
 </html>

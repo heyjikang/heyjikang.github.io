@@ -6,7 +6,7 @@ site:
   # 绑定自定义域名后填写完整 URL，例如 https://jikang.example.com
   # 留空时 GitHub Actions 根据仓库名自动生成 Pages 地址。
   url: "https://liujikang.cn/"
-  description: 刘季康（JIKANG），从交通工程走向 AI 应用开发。记录技术、创作、阅读与生活里的真实问题。
+  description: 刘季康（JIKANG），从交通工程走向 AI 应用开发。发起 Life1000 AI 生活发明计划，提供免费指令，记录技术、创作、阅读与生活里的真实问题。
   keywords: 刘季康,JIKANG,刘季康个人网站,AI应用开发,智能体,算法工程师,个人博客,AI工具,TrendRadar-ORBIT
   wechat: zheng25360
   github: https://github.com/heyjikang

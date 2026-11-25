@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -43,6 +44,14 @@ def test():
     if (DIST / 'sitemap.xml').exists():
         ET.parse(DIST / 'sitemap.xml')
     assert (DIST / '.nojekyll').exists(), '.nojekyll is missing'
+    skills = json.loads((DIST / 'skills.json').read_text(encoding='utf-8'))['skills']
+    assert len({s['id'] for s in skills}) == len(skills)
+    for s in skills:
+        folder = DIST / 'skills' / s['slug']
+        assert (folder / 'index.html').exists()
+        assert (folder / 'prompt.txt').read_text(encoding='utf-8').strip() == s['prompt'].strip()
+        assert s['status'] != '已实测' or s.get('evidence')
+    assert (DIST / 'llms.txt').exists()
     assert not broken, '\n'.join(broken)
     print(f'OK: {len(htmls)} HTML pages, relative links/assets and RSS are valid.')
 

@@ -1,0 +1,6 @@
+<div class="life-tools" data-skill-filter>
+  <div class="life-search"><label for="skill-search">你想解决什么问题？</label><div class="life-search-field"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="skill-search" placeholder="搜沙发、旅游、文件、PDF…" autocomplete="off"><button type="button" data-clear-search aria-label="清空搜索" hidden>×</button></div></div>
+  <div class="life-toolbar"><div class="life-filters" aria-label="按生活场景筛选"><button type="button" data-skill-category="all" aria-pressed="true">全部</button>{% for category in skill_categories %}<button type="button" data-skill-category="{{ category }}" aria-pressed="false">{{ category }}</button>{% endfor %}</div><span class="life-count" role="status" aria-live="polite"><span data-skill-count>{{ skills|length }}</span> 项方案</span></div>
+  <div class="life-grid">{% for skill in skills %}{% include '_skill_card.html' %}{% endfor %}</div>
+  <div class="life-empty" data-skill-empty hidden><h3>还没有这个问题的解决方案。</h3><p>换一个关键词，或告诉我你想解决什么。</p><button type="button" data-reset-skills class="life-copy">查看全部方案</button> <a class="life-detail" href="{{ root }}#contact">提交需求 ↗</a></div>
+</div>

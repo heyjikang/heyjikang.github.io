@@ -1,0 +1,15 @@
+<article class="life-card" data-skill-item data-category="{{ skill.category }}" data-search="{{ skill.name }} {{ skill.slogan }} {{ skill.description }} {{ skill.keywords }} {{ skill.category }} {{ skill.id }}">
+  <a class="life-art life-art--{{ skill.art }}" href="{{ root }}skills/{{ skill.slug }}/" aria-label="了解{{ skill.name }}">
+    <span class="life-art-index">FIG. {{ skill.id }} / {{ skill.category }}</span>
+    {% include '_skill_art.html' %}
+    <span class="life-art-label">LIFE1000 <span>↗</span></span>
+  </a>
+  <div class="life-card-body">
+    <div class="life-meta"><span>NO. {{ skill.id }} · {{ skill.category }}</span><span class="life-status">{{ skill.status }}</span></div>
+    <h3><a href="{{ root }}skills/{{ skill.slug }}/">{{ skill.name }}</a></h3>
+    <p class="life-card-slogan">{{ skill.slogan }}</p>
+    <p class="life-desc">{{ skill.description }}</p>
+    <div class="life-result"><span>你会得到</span> {{ skill.result }}</div>
+    <div class="life-card-actions"><button type="button" class="life-copy" data-copy="{{ skill.prompt }}" data-copy-label="指令已复制，打开 AI 粘贴即可">复制指令 <span aria-hidden="true">⧉</span></button><a href="{{ root }}skills/{{ skill.slug }}/" class="life-detail">使用说明 ↗</a></div>
+  </div>
+</article>

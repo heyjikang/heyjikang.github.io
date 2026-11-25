@@ -1,23 +1,19 @@
-JIKANG 个人数字展馆 · 快速入口
+JIKANG Studio 2.0 · Life1000 AI生活发明库
 ========================================
 
-完整操作请阅读 README.md。
-
-发布步骤：
-1. GitHub 新建公开仓库，比如 jikang-site。
-2. 将本目录下全部文件推送到 main 分支，包括 .github/。
-3. Settings → Pages → Source 选择 GitHub Actions。
-4. 打开 Actions 检查 Publish JIKANG Studio 发布成功。
-5. 在 config.yml 更新信息；在 content/notes/ 写 Markdown 文章。
-
-项目已经内置 GitHub Pages 自动部署、独立文章页面和 SEO 配置。
-已构建网页在 dist/ 内，电脑可直接本地预览。
-
-本地预览：
-python -m pip install -r requirements.txt
-python build.py
-python -m http.server 8000 --directory dist
-
+本地预览（在本目录运行）：
+  python -m pip install -r requirements.txt
+  python build.py
+  python tests/smoke_test.py
+  python -m http.server 8000 --directory dist
 浏览器打开 http://localhost:8000
 
-微信 zheng25360；GitHub https://github.com/heyjikang/TrendRadar-ORBIT
+更新已有 GitHub 仓库：
+1. 先提交/备份旧版。将本 ZIP 解压后的文件覆盖到原仓库工作目录（保留原 .git）。
+2. 确认 config.yml 中域名与联系信息。检查 static/CNAME。
+3. 本地构建并检查，提交推送 main。原 GitHub Pages Actions 会自动部署。
+4. 若此前未启用 Actions，请在 Settings → Pages → Source 选择 GitHub Actions。
+
+新增方案：只编辑 content/skills.yml，重新构建。首页、发明库、详情页、prompt.txt、skills.json、llms.txt 自动更新。
+六条初始指令均为待实测样稿，复制功能可用，不代表已验证 AI 执行效果。
+具体字段、远程 Skill 接入方式与安全限制见 README.md 开头的 V2 使用指南。

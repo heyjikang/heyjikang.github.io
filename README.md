@@ -1,3 +1,56 @@
+# JIKANG Studio 2.0 · Life1000
+
+> 把 AI 带回生活。用 AI 重新解决 1000 个真实生活问题。
+
+## V2 使用指南
+
+这是在原个人站上增量重构的静态网站，不需要数据库、登录、模型 API 或运行时后端。保留原作品、文章、个人介绍、联系信息、域名与 GitHub Actions 部署。首页以生活需求为核心，发明库支持搜索、分类、复制、详情和无剪贴板权限时的手动复制。所有图示为概念插画，不是实际生成结果。
+
+### 本地构建与发布
+
+```sh
+python -m pip install -r requirements.txt
+python build.py
+python tests/smoke_test.py
+python -m http.server 8000 --directory dist
+```
+
+打开 `http://localhost:8000`。已生成的 `dist/` 也可直接作为静态托管目录。使用原仓库时先备份并覆盖工作树文件，不要删除原仓库的 `.git`，然后提交推送。Actions 会构建、检查链接、发布。`static/CNAME` 仍为 `liujikang.cn`。未实际推送或修改线上网站。原说明中如与 V2 冲突，以本节为准。
+
+### 单一数据源：content/skills.yml
+
+复制已有一条 YAML 记录，设置唯一 `id`（三位或以上数字字符串）、`slug`（英文小写及连字符）。必填：`name`、`slogan`、`category`、`description`、`result`、`materials`、`platform`、`art`、`method`、`limit`、`keywords`、`prompt`。`art` 支持 `sofa`、`route`、`checklist`、`photo`、`folder`、`document`，未知值使用文档图示。`status` 默认 `待实测`；设置为 `已实测` 时必须提供 `evidence`（真实平台、版本、测试日期与结果）。`version` 默认 `0.1.0`。
+
+构建自动生成首页卡片、`/skills/`、`/skills/<slug>/`、`/skills/<slug>/prompt.txt`、`/skills.json`、`/llms.txt` 和 sitemap。搜索在本地执行，不需要请求 API。原文章编辑方式不变。
+
+### 远程 Skill / GitHub 源码接入
+
+默认 `mode: prompt`：直接复制完整提示词，不要求 AI 能访问网址。复杂方案可以在你实际发布的独立 GitHub 仓库中维护 `SKILL.md`、脚本与测试。设 `mode: remote`、`source: https://...`（实际存在的 HTTPS 源码地址，建议指向固定 commit 或 release），并将 `prompt` 改成真正的自然语言调用指令。详情页显示源码链接，网站仍只复制你在 `prompt` 中明确写入的指令，不会擅自下载、运行或安装代码。
+
+例如（占位示意，部署前替换并测试）：
+
+```yaml
+mode: remote
+source: https://github.com/OWNER/REPO/tree/COMMIT/skills/EXAMPLE
+prompt: |-
+  请读取 https://raw.githubusercontent.com/OWNER/REPO/COMMIT/skills/EXAMPLE/SKILL.md，
+  检查来源、依赖与权限，先向我说明所需操作；仅在我的授权范围内执行。
+  如无法访问或执行，请明确说明并提供手动替代流程。
+```
+
+WorkBuddy 等第三方平台能否读取链接、安装技能及执行脚本，需要在目标客户端验证。不要把通用提示词标成已测试的远程技能。`skills.json` 与 `llms.txt` 是机器可读索引，并非任何平台官方自动发现协议。复杂代码不在此站运行。用户在第三方 AI 处理资料，需注意隐私、费用和权限。
+
+### 交付状态
+
+- 六个初始指令：商品到家预演、低折腾旅行、商品反向种草、老照片修复、文件整理、长文档读懂，均标注待实测。
+- 原站文章（包括原标注的示例样稿）、TrendRadar-ORBIT 项目、个人资料及验证文件保留。
+- 未含 `.git` 历史或私有背景资料 `references/`，避免覆盖现有仓库历史或误发布私人资料。
+- `dist/` 已构建，源码与产物同步。
+
+---
+
+## 原版维护说明（参考）
+
 # JIKANG · 个人观察档案
 
 > 把好奇心，做成现实。

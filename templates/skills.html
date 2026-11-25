@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="life-library page-shell">
+  <div class="life-library-heading"><span class="eyebrow"><i class="eyebrow-dot"></i> LIFE1000 / OPEN NOTEBOOK</span><h1>生活有问题，<br><em>AI 有办法。</em></h1><p>用 AI 重新解决 1000 个真实生活问题。找到需要的方案，复制指令，交给你自己的 AI 助手。</p><div class="life-trust"><span>免注册</span><span>免费复制</span><span>不在本站上传资料</span></div></div>
+    <p class="life-notice">目前为初始指令库，未完成跨平台实测；结果取决于助手的能力、权限和输入质量。</p>
+  {% include '_skill_filters.html' %}
+  <div class="life-how"><div><b>01</b><span><strong>找到问题</strong><small>按场景或关键词搜索</small></span></div><div><b>02</b><span><strong>复制指令</strong><small>方法已经写好</small></span></div><div><b>03</b><span><strong>交给 AI</strong><small>粘贴、按需提供资料</small></span></div></div>
+
+  <div class="life-contribute"><div><span class="eyebrow">NEXT INVENTION / 下一项发明</span><h2>还有什么麻烦事？</h2><p>真实生活是我的需求清单。告诉我你想解决的问题。</p></div><a class="btn btn-dark" href="{{ root }}#contact">给我出道题 <span class="btn-icon">↗</span></a></div>
+</section>
+{% endblock %}

@@ -48,12 +48,47 @@
       await navigator.clipboard.writeText(value);
       showToast(message);
     } catch (_) {
-      // Clipboard API requires a secure context. Show the value so it can still be copied manually.
-      showToast(`请手动复制：${value}`);
+      const area = document.createElement('textarea');
+      area.value = value; area.style.cssText = 'position:fixed;left:0;top:0;opacity:0;';
+      document.body.append(area); area.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch (_) {}
+      area.remove();
+      if (copied) { showToast(message); return; }
+      const dialog = $('#copy-dialog');
+      if (dialog?.showModal) {
+        const field = $('textarea', dialog); field.value = value; dialog.showModal(); field.focus(); field.select();
+      } else { window.prompt('请手动复制以下内容', value); }
     }
   }
   $$('[data-copy]').forEach(button => button.addEventListener('click', () => copyValue(button.dataset.copy, button.dataset.copyLabel || '已复制')));
   $$('[data-copy-url]').forEach(button => button.addEventListener('click', () => copyValue(window.location.href, '文章链接已复制')));
+
+  const skillFilter = $('[data-skill-filter]');
+  if (skillFilter) {
+    const input = $('#skill-search', skillFilter);
+    const buttons = $$('[data-skill-category]', skillFilter);
+    const cards = $$('[data-skill-item]', skillFilter);
+    const clear = $('[data-clear-search]', skillFilter);
+    let category = 'all';
+    function refresh() {
+      const words = input.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      cards.forEach(card => {
+        const match = (category === 'all' || card.dataset.category === category) && words.every(word => card.dataset.search.toLocaleLowerCase().includes(word));
+        card.hidden = !match; if (match) visible++;
+      });
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.skillCategory === category)));
+      $('[data-skill-count]', skillFilter).textContent = String(visible);
+      $('[data-skill-empty]', skillFilter).hidden = visible !== 0;
+      clear.hidden = !input.value;
+    }
+    buttons.forEach(button => button.addEventListener('click', () => { category = button.dataset.skillCategory; refresh(); }));
+    input.addEventListener('input', refresh);
+    clear.addEventListener('click', () => { input.value = ''; refresh(); input.focus(); });
+    $('[data-reset-skills]', skillFilter).addEventListener('click', () => { category = 'all'; input.value = ''; refresh(); input.focus(); });
+    refresh();
+  }
 
   const filters = $('[data-note-filter]');
   if (filters) {
