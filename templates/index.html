@@ -48,11 +48,7 @@
     {% if projects|length > 1 %}
     <div class="project-mini-grid">
     {% for additional in projects[1:] %}
-      {% if additional.cover %}
-      <a class="project-mini project-mini--cover" href="projects/{{ additional.slug }}/"><span class="project-mini-media"><img src="{{ root }}{{ additional.cover }}" alt="{{ additional.coverAlt }}" loading="lazy" width="1672" height="941"><span class="project-mini-num">PROJECT / {{ additional.number }}</span></span><h3>{{ additional.title }} <em>{{ additional.subtitle }}</em></h3><p>{{ additional.summary }}</p><span class="project-mini-arrow">查看项目 ↗</span></a>
-      {% else %}
       <a class="project-mini" href="projects/{{ additional.slug }}/"><span>PROJECT / {{ additional.number }}</span><h3>{{ additional.title }} <em>{{ additional.subtitle }}</em></h3><p>{{ additional.summary }}</p><span class="project-mini-arrow">查看项目 ↗</span></a>
-      {% endif %}
     {% endfor %}
     </div>
     {% endif %}

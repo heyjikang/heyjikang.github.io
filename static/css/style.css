@@ -668,50 +668,10 @@ img{display:block;max-width:100%}
 @media(max-width:540px){.life-home-library .life-notice,.life-library .life-notice{margin-bottom:16px}.life-section-head{margin-bottom:15px}.life-hero-copy h1{font-size:clamp(51px,13.5vw,72px)}.life-hero-lead{margin-bottom:18px}.life-trust{margin-top:15px}.life-toolbar{display:block}.life-count{display:block;padding-top:7px}}
 
 /* =====================================================================
-   Reality Enhancer · Skill 作品详情页
+   Reality Enhancer · 发明库详情页
    ===================================================================== */
-.re-head{min-height:0}
-.re-hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(30px,5vw,72px);padding:clamp(36px,5.5vw,82px) 0 clamp(28px,4.5vw,58px)}
-.re-hero-copy{position:relative;z-index:2;min-width:0}
-.re-hero-copy h1{font:400 clamp(46px,6vw,84px)/1.0 var(--western);letter-spacing:-.06em;margin:34px 0 20px}
-.re-hero-copy h1 em{display:block;font-size:.52em;line-height:1.2;color:#d0ae8d;letter-spacing:.02em;margin-top:18px}
-.re-tagline{font:500 clamp(18px,2vw,25px)/1.85 var(--serif);color:#e8dccb;margin:0 0 16px}
-.re-lead{font-size:14px;line-height:2.05;color:#b6c3b7;max-width:520px;margin:0 0 24px}
-.re-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
-.re-tags span{font-size:10px;letter-spacing:.06em;border:1px solid rgba(244,239,227,.28);padding:5px 11px;color:#c5cfc3}
-.re-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.re-actions .btn{min-height:52px;font-size:12px;padding-left:18px;gap:16px}
-.re-actions .btn-icon{width:34px;height:34px}
-.re-gh{font-size:12px;color:#d8ddcf;text-decoration:underline;text-underline-offset:6px}
-.re-gh:hover{color:#fff}
-.re-cover{margin:0;border:1px solid rgba(244,239,227,.22);background:rgba(255,255,255,.03);padding:12px}
-.re-cover img{width:100%;height:auto;display:block;border:1px solid rgba(0,0,0,.2)}
-.re-cover figcaption{font-size:10px;letter-spacing:.06em;color:#9fb0a1;padding:10px 3px 2px}
-
-.re-body{padding-block:clamp(50px,7vw,90px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,50px);align-items:start}
-.re-guide h2,.re-command h2{font-family:var(--serif);font-size:clamp(26px,3.4vw,42px);letter-spacing:-.05em;line-height:1.4;margin:16px 0 26px}
-.re-steps{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--paper-light)}
-.re-steps li{display:flex;align-items:center;gap:16px;padding:20px 22px}
-.re-steps li+li{border-top:1px solid var(--line)}
-.re-steps b{font:italic 27px var(--western);color:var(--rust-dark);flex:0 0 auto}
-.re-steps strong,.re-steps small{display:block}
-.re-steps strong{font-size:15px}
-.re-steps small{font-size:12px;color:var(--muted)}
-.re-hint{font-size:13px;line-height:2;color:var(--ink-soft);background:#e9e5da;border-left:3px solid var(--rust);padding:16px 18px;margin:24px 0 0}
-.re-command .life-prompt{margin:20px 0}
-.re-quick{margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
-.re-quick h3{font-family:var(--serif);font-size:20px;margin:0 0 12px}
-.re-quick pre{font:14px/1.9 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere;background:#fffdf8;border:1px solid var(--life-line);padding:16px;margin:0 0 14px;color:var(--ink)}
-
-/* 首页作品卡片封面 */
-.project-mini--cover{padding:0;overflow:hidden;min-height:0}
-.project-mini-media{display:block;position:relative;border-bottom:1px solid #c7cabe;aspect-ratio:16/9;overflow:hidden;background:#e9e5da}
-.project-mini-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.project-mini--cover:hover .project-mini-media img{transform:scale(1.04)}
-.project-mini-num{position:absolute;top:12px;left:14px;font:10px var(--western);letter-spacing:.13em;color:var(--paper-light);background:rgba(29,49,42,.72);padding:4px 9px}
-.project-mini--cover h3{font:500 28px/1.4 var(--western);margin:20px 26px 8px}
-.project-mini--cover p{font-size:13px;color:var(--ink-soft);margin:0 26px}
-.project-mini--cover .project-mini-arrow{margin:18px 26px 24px auto}
-
-@media(max-width:950px){.re-hero{grid-template-columns:1fr;gap:30px}.re-body{grid-template-columns:1fr}}
-@media(max-width:590px){.re-hero{padding-top:26px}.re-hero-copy h1{font-size:clamp(40px,12vw,56px);margin-top:26px}.re-actions{gap:16px}.re-actions .btn{min-height:48px;font-size:11px;padding-left:14px;gap:12px}.re-steps li{padding:15px 16px;gap:12px}.re-steps b{font-size:22px}.re-steps strong{font-size:14px}.re-cover{padding:8px}.project-mini--cover h3{margin:16px 18px 6px;font-size:24px}.project-mini--cover p{margin:0 18px}.project-mini--cover .project-mini-arrow{margin:14px 18px 18px auto}}
+.life-art--texture{background:#e6e7dd;color:#3f5c52}
+.life-cover{margin:0;border:1px solid var(--life-line);background:#fffdf8;padding:10px}
+.life-cover img{width:100%;height:auto;display:block}
+.life-cover figcaption{font-size:10px;letter-spacing:.04em;color:var(--life-muted);padding:9px 2px 1px}
+@media(max-width:540px){.life-cover{padding:8px}.life-cover figcaption{font-size:9px}}

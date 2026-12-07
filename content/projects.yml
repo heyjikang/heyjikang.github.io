@@ -11,38 +11,3 @@
   github: https://github.com/heyjikang/TrendRadar-ORBIT
   original: https://github.com/sansan0/TrendRadar
   note: 该仓库以 TrendRadar + ORBIT 3D 为定位。具体部署和功能说明请以 GitHub 仓库为准。
-
-- slug: reality-enhancer
-  number: "02"
-  title: Reality Enhancer
-  subtitle: 图像真实感增强器
-  eyebrow: SELECTED PROJECT / 002
-  category: AI Agent Skills
-  summary: 让 AI 图像拥有真实世界的质感。
-  description: 让 AI 图像拥有真实世界的质感。尽可能保留原图主体、构图与视角，从材质、光影、自然变化、时间痕迹、环境交互和摄影成像六个维度提升视觉可信度。
-  role: 提示与工作流 Skill
-  stack: [Agent Skill, 图像增强, 去AI感, 摄影写实]
-  github: https://github.com/heyjikang/jikang-skills
-  skillUrl: https://github.com/heyjikang/jikang-skills/tree/main/reality-enhancer
-  rawUrl: https://raw.githubusercontent.com/heyjikang/jikang-skills/main/reality-enhancer/SKILL.md
-  cover: assets/reality-enhancer.webp
-  coverAlt: 同一城市街角的三维渲染与摄影质感概念对比
-  coverCaption: AI 生成的概念效果示意，非技能实测结果。
-  tagline: 真实感不是完美，而是合理的不完美。
-  copyButtonText: 复制调用指令
-  copySuccessText: 已复制，请粘贴至你的 AI 助手
-  githubButtonText: 查看 GitHub 源码
-  usageHint: 复制指令后粘贴到豆包或 WorkBuddy，再按提示上传原图。自动安装和直接图像编辑取决于客户端能力。
-  copyCommand: |-
-    请获取并使用 JIKANG 开发的 Reality Enhancer（图像真实感增强器）技能。
-    技能目录：https://github.com/heyjikang/jikang-skills/tree/main/reality-enhancer
-    GitHub 仓库：https://github.com/heyjikang/jikang-skills
-    技能名称：reality-enhancer
-
-    1. 获取完整 reality-enhancer 技能目录，包括 SKILL.md 和 references/scene-rules.md，先阅读并遵循技能规则。
-    2. 如果当前客户端支持自定义 Agent Skills，请按客户端规范导入并启用；如果不能自动安装，请读取技能内容在当前会话使用，或告诉我如何手动导入。无法访问 GitHub 时，请明确告知并请求我上传技能包，不要假称已加载。
-    3. 确认技能已加载后，如果我还没有上传图片，请提示我上传原图。
-    4. 默认使用自然写实模式，尽可能保持原图主体、构图、镜头视角、主要结构、人物特征和文字不变。
-    5. 根据技能规则诊断材质、光影、自然变化、时间痕迹、环境交互和摄影成像，只修复有合理成因的问题，不强行做旧。
-    6. 如果当前客户端有图像编辑工具，请使用原图进行编辑并输出结果，同时检查结构保真与生成瑕疵；否则输出可直接使用的专属图像编辑提示词，并明确尚未编辑图片。
-  quickCommand: 使用 reality-enhancer 技能，提升这张图片的真实感。采用自然写实模式，尽可能保持原图主体、构图与视角不变，避免过度做旧。

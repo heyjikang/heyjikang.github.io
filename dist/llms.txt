@@ -9,3 +9,4 @@
 - [老照片修复](https://liujikang.cn/skills/photo-restoration/prompt.txt): 修复自有老照片的划痕和模糊，尽可能保留原貌。
 - [文件整理助手](https://liujikang.cn/skills/file-organizer/prompt.txt): 面对杂乱文件夹，先自动盘点，再决定怎么整理。
 - [长文档读懂助手](https://liujikang.cn/skills/document-reader/prompt.txt): 从长篇 PDF 或说明书里找出真正与你有关的内容。
+- [Reality Enhancer](https://liujikang.cn/skills/reality-enhancer/prompt.txt): 让 AI 图像拥有真实世界的质感。尽可能保留原图主体、构图与视角，从材质、光影、自然变化、时间痕迹、环境交互和摄影成像六个维度提升视觉可信度。

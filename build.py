@@ -203,8 +203,7 @@ def main():
         related = [other for other in notes if other['slug'] != n['slug']][:2]
         render('article.html', f'notes/{n["slug"]}/index.html', f'{n["title"]} | {site["name"]}', n['description'], '../../', note=n, related=related, robots='noindex, follow' if n['sample'] else 'index, follow', og_type='article', body_class='reading-page')
     for p in projects:
-        template = 'project_reality.html' if p.get('slug') == 'reality-enhancer' else 'project.html'
-        render(template, f'projects/{p["slug"]}/index.html', f'{p["title"]} {p["subtitle"]} | {site["name"]}', p['description'], '../../', project=p, body_class='project-page')
+        render('project.html', f'projects/{p["slug"]}/index.html', f'{p["title"]} {p["subtitle"]} | {site["name"]}', p['description'], '../../', project=p, body_class='project-page')
     render('404.html', '404.html', f'找不到这一页 | {site["name"]}', '这一页尚未被写下。', './', body_class='error-page')
 
     urls = ['', 'skills/'] + [f'skills/{s["slug"]}/' for s in skills] + ['notes/'] + [f'notes/{n["slug"]}/' for n in notes if not n['sample']] + [f'projects/{p["slug"]}/' for p in projects]

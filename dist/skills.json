@@ -126,6 +126,33 @@
       "mode": "prompt",
       "url": "https://liujikang.cn/skills/document-reader/",
       "prompt_url": "https://liujikang.cn/skills/document-reader/prompt.txt"
+    },
+    {
+      "id": "007",
+      "slug": "reality-enhancer",
+      "name": "Reality Enhancer",
+      "slogan": "真实感不是完美，而是合理的不完美。",
+      "category": "做工作",
+      "description": "让 AI 图像拥有真实世界的质感。尽可能保留原图主体、构图与视角，从材质、光影、自然变化、时间痕迹、环境交互和摄影成像六个维度提升视觉可信度。",
+      "result": "真实感增强图 + 修改说明",
+      "materials": "原图、想保留的主体与风格、可用的图像编辑能力",
+      "platform": "豆包 / WorkBuddy 等支持自定义 Skill 的 AI 助手",
+      "art": "texture",
+      "method": "先锁定主体、构图、镜头视角与文字，再只修复有合理成因的材质、光影、时间痕迹与环境交互，拒绝没有来由的做旧。",
+      "limit": "效果取决于客户端能否导入技能并直接编辑图像；生成细节不保证真实，重要用途需人工复核。",
+      "keywords": "图片 生图 真实感 去AI感 摄影 修图 质感 光影",
+      "source": "https://github.com/heyjikang/jikang-skills/tree/main/reality-enhancer",
+      "cover": "assets/reality-enhancer.webp",
+      "cover_alt": "同一城市街角的三维渲染与摄影质感概念对比",
+      "cover_caption": "AI 生成的概念效果示意，非技能实测结果。",
+      "usage_hint": "复制指令后粘贴到豆包或 WorkBuddy，按提示上传原图。自动安装与直接图像编辑取决于客户端能力。",
+      "quick_prompt": "使用 reality-enhancer 技能，提升这张图片的真实感。采用自然写实模式，尽可能保持原图主体、构图与视角不变，避免过度做旧。",
+      "prompt": "请获取并使用 JIKANG 开发的 Reality Enhancer（图像真实感增强器）技能。\n技能目录：https://github.com/heyjikang/jikang-skills/tree/main/reality-enhancer\nGitHub 仓库：https://github.com/heyjikang/jikang-skills\n技能名称：reality-enhancer\n\n1. 获取完整 reality-enhancer 技能目录，包括 SKILL.md 和 references/scene-rules.md，先阅读并遵循技能规则。\n2. 如果当前客户端支持自定义 Agent Skills，请按客户端规范导入并启用；如果不能自动安装，请读取技能内容在当前会话使用，或告诉我如何手动导入。无法访问 GitHub 时，请明确告知并请求我上传技能包，不要假称已加载。\n3. 确认技能已加载后，如果我还没有上传图片，请提示我上传原图。\n4. 默认使用自然写实模式，尽可能保持原图主体、构图、镜头视角、主要结构、人物特征和文字不变。\n5. 根据技能规则诊断材质、光影、自然变化、时间痕迹、环境交互和摄影成像，只修复有合理成因的问题，不强行做旧。\n6. 如果当前客户端有图像编辑工具，请使用原图进行编辑并输出结果，同时检查结构保真与生成瑕疵；否则输出可直接使用的专属图像编辑提示词，并明确尚未编辑图片。",
+      "status": "待实测",
+      "version": "0.1.0",
+      "mode": "prompt",
+      "url": "https://liujikang.cn/skills/reality-enhancer/",
+      "prompt_url": "https://liujikang.cn/skills/reality-enhancer/prompt.txt"
     }
   ]
 }
