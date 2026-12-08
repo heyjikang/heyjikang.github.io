@@ -675,3 +675,6 @@ img{display:block;max-width:100%}
 .life-cover img{width:100%;height:auto;display:block}
 .life-cover figcaption{font-size:10px;letter-spacing:.04em;color:var(--life-muted);padding:9px 2px 1px}
 @media(max-width:540px){.life-cover{padding:8px}.life-cover figcaption{font-size:9px}}
+.life-art--cover{aspect-ratio:auto;min-height:0;background:#fffdf8}
+.life-art--cover::before{display:none}
+.life-art--cover img{width:100%;height:auto;display:block}

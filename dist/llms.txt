@@ -3,10 +3,4 @@
 > 生活问题的 AI 指令目录；待实测条目不代表已经验证的自动化服务。
 
 ## Skills
-- [商品到家预演](https://liujikang.cn/skills/shopping-preview/prompt.txt): 买沙发、窗帘或地毯前，先看看它放在自己家里的样子。
-- [低折腾旅行](https://liujikang.cn/skills/travel-planner/prompt.txt): 把景点、交通、体力和预算放在同一张行程里。
-- [商品反向种草](https://liujikang.cn/skills/shopping-review/prompt.txt): 不只看好评，先搞清楚商品是否真的适合你。
-- [老照片修复](https://liujikang.cn/skills/photo-restoration/prompt.txt): 修复自有老照片的划痕和模糊，尽可能保留原貌。
-- [文件整理助手](https://liujikang.cn/skills/file-organizer/prompt.txt): 面对杂乱文件夹，先自动盘点，再决定怎么整理。
-- [长文档读懂助手](https://liujikang.cn/skills/document-reader/prompt.txt): 从长篇 PDF 或说明书里找出真正与你有关的内容。
 - [Reality Enhancer](https://liujikang.cn/skills/reality-enhancer/prompt.txt): 让 AI 图像拥有真实世界的质感。尽可能保留原图主体、构图与视角，从材质、光影、自然变化、时间痕迹、环境交互和摄影成像六个维度提升视觉可信度。
