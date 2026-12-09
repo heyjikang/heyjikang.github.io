@@ -55,7 +55,7 @@
     <p class="life-notice">目前为初始指令库，未完成跨平台实测；结果取决于助手的能力、权限和输入质量。</p>
 <div class="life-tools" data-skill-filter>
   <div class="life-search"><label for="skill-search">你想解决什么问题？</label><div class="life-search-field"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="skill-search" placeholder="搜沙发、旅游、文件、PDF…" autocomplete="off"><button type="button" data-clear-search aria-label="清空搜索" hidden>×</button></div></div>
-  <div class="life-toolbar"><div class="life-filters" aria-label="按生活场景筛选"><button type="button" data-skill-category="all" aria-pressed="true">全部</button><button type="button" data-skill-category="做工作" aria-pressed="false">做工作</button></div><span class="life-count" role="status" aria-live="polite"><span data-skill-count>1</span> 项方案</span></div>
+  <div class="life-toolbar"><div class="life-filters" aria-label="按生活场景筛选"><button type="button" data-skill-category="all" aria-pressed="true">全部</button><button type="button" data-skill-category="做工作" aria-pressed="false">做工作</button><button type="button" data-skill-category="修视频" aria-pressed="false">修视频</button></div><span class="life-count" role="status" aria-live="polite"><span data-skill-count>2</span> 项方案</span></div>
   <div class="life-grid"><article class="life-card" data-skill-item data-category="做工作" data-search="Reality Enhancer 真实感不是完美，而是合理的不完美。 让 AI 图像拥有真实世界的质感。尽可能保留原图主体、构图与视角，从材质、光影、自然变化、时间痕迹、环境交互和摄影成像六个维度提升视觉可信度。 图片 生图 真实感 去AI感 摄影 修图 质感 光影 做工作 001">
   <a class="life-art life-art--texture life-art--cover" href="../skills/reality-enhancer/" aria-label="了解Reality Enhancer">
 <img src="../assets/reality-enhancer.webp" alt="同一城市街角的三维渲染与摄影质感概念对比" width="1672" height="941" loading="lazy">  </a>
@@ -76,6 +76,23 @@ GitHub 仓库：https://github.com/heyjikang/jikang-skills
 4. 默认使用自然写实模式，尽可能保持原图主体、构图、镜头视角、主要结构、人物特征和文字不变。
 5. 根据技能规则诊断材质、光影、自然变化、时间痕迹、环境交互和摄影成像，只修复有合理成因的问题，不强行做旧。
 6. 如果当前客户端有图像编辑工具，请使用原图进行编辑并输出结果，同时检查结构保真与生成瑕疵；否则输出可直接使用的专属图像编辑提示词，并明确尚未编辑图片。" data-copy-label="指令已复制，打开 AI 粘贴即可">复制指令 <span aria-hidden="true">⧉</span></button><a href="../skills/reality-enhancer/" class="life-detail">使用说明 ↗</a></div>
+  </div>
+</article><article class="life-card" data-skill-item data-category="修视频" data-search="TRACE 视频去水印 水印、字幕、杂物，一键从视频里抹掉。 框出视频里想去掉的区域，AI 助手自动调用本地工具完成修复。水印、字幕、路人、杂物都能处理，保留原分辨率、帧率和声音，全程在你自己的电脑上运行。 视频 去水印 水印 字幕 修复 去字幕 TRACE 本地 剪辑 修视频 002">
+  <a class="life-art life-art--photo life-art--cover" href="../skills/trace-video-repair/" aria-label="了解TRACE 视频去水印">
+<img src="../assets/trace-video-repair.webp" alt="TRACE 视频去水印修复工具的处理前后对比示意" width="1774" height="887" loading="lazy">  </a>
+  <div class="life-card-body">
+    <div class="life-meta"><span>NO. 002 · 修视频</span><span class="life-status">待实测</span></div>
+    <h3><a href="../skills/trace-video-repair/">TRACE 视频去水印</a></h3>
+    <p class="life-card-slogan">水印、字幕、杂物，一键从视频里抹掉。</p>
+    <p class="life-desc">框出视频里想去掉的区域，AI 助手自动调用本地工具完成修复。水印、字幕、路人、杂物都能处理，保留原分辨率、帧率和声音，全程在你自己的电脑上运行。</p>
+    <div class="life-result"><span>你会得到</span> 干净的视频 + 质量报告</div>
+    <div class="life-card-actions"><button type="button" class="life-copy" data-copy="请从 https://github.com/heyjikang/trace-video-repair-lite.git 下载并安装 TRACE Video Repair 本地视频修复工具，阅读 README.md 和 agents/SKILL.md，自动完成依赖安装、硬件检测及内置测试。
+
+1. 根据我的电脑配置选择合适的修复引擎。
+2. 处理我有权编辑的视频：去掉我指定区域的水印、字幕或杂物。已安装则直接调用，无需重复安装或编写临时脚本。
+3. 保留原始分辨率、帧率及音频，不覆盖原始视频，全程本地运行，不调用付费 API。
+4. 完成后直接交付修复后的视频，并附上质量报告。
+5. 如果当前助手无法访问 GitHub 或不能安装本地工具，请明确告知我，不要假称已安装。" data-copy-label="指令已复制，打开 AI 粘贴即可">复制指令 <span aria-hidden="true">⧉</span></button><a href="../skills/trace-video-repair/" class="life-detail">使用说明 ↗</a></div>
   </div>
 </article></div>
   <div class="life-empty" data-skill-empty hidden><h3>还没有这个问题的解决方案。</h3><p>换一个关键词，或告诉我你想解决什么。</p><button type="button" data-reset-skills class="life-copy">查看全部方案</button> <a class="life-detail" href="../#contact">提交需求 ↗</a></div>

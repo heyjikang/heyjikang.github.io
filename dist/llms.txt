@@ -4,3 +4,4 @@
 
 ## Skills
 - [Reality Enhancer](https://liujikang.cn/skills/reality-enhancer/prompt.txt): 让 AI 图像拥有真实世界的质感。尽可能保留原图主体、构图与视角，从材质、光影、自然变化、时间痕迹、环境交互和摄影成像六个维度提升视觉可信度。
+- [TRACE 视频去水印](https://liujikang.cn/skills/trace-video-repair/prompt.txt): 框出视频里想去掉的区域，AI 助手自动调用本地工具完成修复。水印、字幕、路人、杂物都能处理，保留原分辨率、帧率和声音，全程在你自己的电脑上运行。

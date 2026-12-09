@@ -27,6 +27,35 @@
       "mode": "prompt",
       "url": "https://liujikang.cn/skills/reality-enhancer/",
       "prompt_url": "https://liujikang.cn/skills/reality-enhancer/prompt.txt"
+    },
+    {
+      "id": "002",
+      "slug": "trace-video-repair",
+      "name": "TRACE 视频去水印",
+      "slogan": "水印、字幕、杂物，一键从视频里抹掉。",
+      "category": "修视频",
+      "description": "框出视频里想去掉的区域，AI 助手自动调用本地工具完成修复。水印、字幕、路人、杂物都能处理，保留原分辨率、帧率和声音，全程在你自己的电脑上运行。",
+      "result": "干净的视频 + 质量报告",
+      "materials": "你有权处理的视频、要去掉的区域（如右下角水印）",
+      "platform": "WorkBuddy",
+      "art": "photo",
+      "method": "把安装和修复合成一段指令。助手先自动下载工具、检测本机硬件并挑选合适的修复引擎，再按你框出的区域本地修复，保留原始分辨率、帧率与音频，输出视频和质量报告，不覆盖原视频。",
+      "limit": "需要本机可访问 GitHub 并有可用算力；只处理你有权编辑的视频，效果取决于水印大小、遮挡范围和画面复杂度，重要用途请人工复核。",
+      "keywords": "视频 去水印 水印 字幕 修复 去字幕 TRACE 本地 剪辑",
+      "source": "https://github.com/heyjikang/trace-video-repair-lite",
+      "cover": "assets/trace-video-repair.webp",
+      "cover_width": 1774,
+      "cover_height": 887,
+      "cover_alt": "TRACE 视频去水印修复工具的处理前后对比示意",
+      "cover_caption": "工具处理前后对比示意，非本站实测结果。",
+      "usage_hint": "复制指令后粘贴到 WorkBuddy，首次会自动安装并检测硬件；装好以后直接用快捷指令说需求。",
+      "quick_prompt": "调用本地 TRACE Video Repair 工具，修复我上传视频中的指定区域，优先保证画质和时序稳定性，保留原分辨率、帧率和音频，不覆盖原视频，完成后直接交付视频和质量报告。",
+      "prompt": "请从 https://github.com/heyjikang/trace-video-repair-lite.git 下载并安装 TRACE Video Repair 本地视频修复工具，阅读 README.md 和 agents/SKILL.md，自动完成依赖安装、硬件检测及内置测试。\n\n1. 根据我的电脑配置选择合适的修复引擎。\n2. 处理我有权编辑的视频：去掉我指定区域的水印、字幕或杂物。已安装则直接调用，无需重复安装或编写临时脚本。\n3. 保留原始分辨率、帧率及音频，不覆盖原始视频，全程本地运行，不调用付费 API。\n4. 完成后直接交付修复后的视频，并附上质量报告。\n5. 如果当前助手无法访问 GitHub 或不能安装本地工具，请明确告知我，不要假称已安装。",
+      "status": "待实测",
+      "version": "0.1.0",
+      "mode": "prompt",
+      "url": "https://liujikang.cn/skills/trace-video-repair/",
+      "prompt_url": "https://liujikang.cn/skills/trace-video-repair/prompt.txt"
     }
   ]
 }
