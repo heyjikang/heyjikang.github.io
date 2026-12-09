@@ -5,7 +5,7 @@
     <span class="life-art-label">LIFE1000 <span>↗</span></span>{% endif %}
   </a>
   <div class="life-card-body">
-    <div class="life-meta"><span>NO. {{ skill.id }} · {{ skill.category }}</span><span class="life-status">{{ skill.status }}</span></div>
+    <div class="life-meta"><span>NO. {{ skill.id }} · {{ skill.category }}</span><span class="life-status{% if skill.badge %} life-status--promo{% endif %}">{{ skill.badge or skill.status }}</span></div>
     <h3><a href="{{ root }}skills/{{ skill.slug }}/">{{ skill.name }}</a></h3>
     <p class="life-card-slogan">{{ skill.slogan }}</p>
     <p class="life-desc">{{ skill.description }}</p>
